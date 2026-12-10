@@ -1,6 +1,6 @@
 ---
 - name: Restart a Windows Service and Display Service Output
-  hosts: windows_servers
+  hosts: windows
   gather_facts: false
 
   tasks:
