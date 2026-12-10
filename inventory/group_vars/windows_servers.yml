@@ -4,8 +4,7 @@
 # Target Windows Service Configuration
 target_service_name: Spooler
 target_service_state: restarted
-﻿---
-# Windows WinRM certificate authentication
+﻿
 
 ansible_connection: winrm
 ansible_port: 5986
