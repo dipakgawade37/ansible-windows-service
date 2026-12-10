@@ -1,0 +1,14 @@
+---
+# WinRM Connection Settings
+ansible_connection: winrm
+ansible_port: 5986
+ansible_winrm_transport: ntlm
+ansible_winrm_server_cert_validation: ignore
+
+# Credentials (Recommended: encrypt with ansible-vault)
+ansible_user: Administrator
+ansible_password: "YourSecurePasswordHere!"
+
+# Target Windows Service Configuration
+target_service_name: Spooler
+target_service_state: restarted

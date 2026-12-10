@@ -1,0 +1,24 @@
+---
+- name: Restart a Windows Service and Display Service Output
+  hosts: windows_servers
+  gather_facts: false
+
+  tasks:
+    - name: Restart the {{ target_service_name }} Windows service
+      ansible.windows.win_service:
+        name: "{{ target_service_name }}"
+        state: "{{ target_service_state }}"
+      register: service_result
+
+    - name: Display full win_service module output
+      ansible.builtin.debug:
+        var: service_result
+
+    - name: Display formatted summary of the Windows service state
+      ansible.builtin.debug:
+        msg:
+          - "Service Name: {{ service_result.name | default(target_service_name) }}"
+          - "Display Name: {{ service_result.display_name | default('N/A') }}"
+          - "Current State: {{ service_result.state | default('unknown') }}"
+          - "Start Mode: {{ service_result.start_mode | default('unknown') }}"
+          - "Changed: {{ service_result.changed }}"
