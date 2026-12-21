@@ -16,11 +16,21 @@
           - "OS Family: {{ ansible_facts['os_family'] | default('unknown') }}"
           - "Architecture: {{ ansible_facts['architecture'] | default('unknown') }}"
 
-    - name: Restart the {{ target_service_name }} Windows service
+    - name: Check current state of {{ target_service_name }}
+      ansible.windows.win_service_info:
+        name: "{{ target_service_name }}"
+      register: svc_info
+      when: ansible_facts['os_family'] == "Windows"
+
+    
+    - name: Start the service only if it exists and is stopped
       ansible.windows.win_service:
         name: "{{ target_service_name }}"
-        state: "{{ target_service_state }}"
+        state: started
       register: service_result
+      when:
+        - svc_info.exists
+        - svc_info.services[0].state != "running"
 
     - name: Display full win_service module output
       ansible.builtin.debug:
