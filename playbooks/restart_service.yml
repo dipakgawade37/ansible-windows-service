@@ -1,9 +1,21 @@
 ---
 - name: Restart a Windows Service and Display Service Output
   hosts: windows
-  gather_facts: false
+  gather_facts: true
+
+  vars:
+    target_service_name: "Spooler"
+    target_service_state: "restarted"
 
   tasks:
+    - name: Display target OS details
+      ansible.builtin.debug:
+        msg:
+          - "OS Distribution: {{ ansible_facts['distribution'] | default('unknown') }}"
+          - "OS Version: {{ ansible_facts['distribution_version'] | default('unknown') }}"
+          - "OS Family: {{ ansible_facts['os_family'] | default('unknown') }}"
+          - "Architecture: {{ ansible_facts['architecture'] | default('unknown') }}"
+
     - name: Restart the {{ target_service_name }} Windows service
       ansible.windows.win_service:
         name: "{{ target_service_name }}"
