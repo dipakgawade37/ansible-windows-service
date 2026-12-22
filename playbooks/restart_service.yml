@@ -44,3 +44,17 @@
           - "Current State: {{ service_result.state | default('unknown') }}"
           - "Start Mode: {{ service_result.start_mode | default('unknown') }}"
           - "Changed: {{ service_result.changed }}"
+
+    - name: Search Windows 11 updates directly from Microsoft (no WSUS)
+      ansible.windows.win_updates:
+        category_names: "*"
+        server_selection: windows_update
+        state: searched
+      register: wu_internet_updates
+    
+    - name: Display available internet update count and titles
+      ansible.builtin.debug:
+        msg:
+          - "Updates Found: {{ wu_internet_updates.found_update_count | default(0) }}"
+          - "Reboot Required: {{ wu_internet_updates.reboot_required | default(false) }}"
+          - "Titles: {{ wu_internet_updates.updates | default({}) | dict2items | map(attribute='value.title') | list }}"
